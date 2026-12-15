@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>О проекте {{ project_name }}</title>
+  </head>
+  <body>
+    <h1>О проекте {{ project_name }}</h1>
+    <p>Автор: {{ author_name }}</p>
+
+    <h2>Стек технологий</h2>
+    <p>Backend: {{ tech_stack.backend }}</p>
+    <p>Настройки: {{ tech_stack.config }}</p>
+    <p>Контроль версий: {{ tech_stack.vcs }}</p>
+
+    <h2>Цели</h2>
+    <p>Первая цель: {{ goals.0 }}</p>
+    <p>Вторая цель: {{ goals.1 }}</p>
+    <p>Третья цель: {{ goals.2 }}</p>
+  </body>
+</html>
