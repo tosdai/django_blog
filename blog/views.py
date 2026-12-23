@@ -1,33 +1,40 @@
 from django.shortcuts import render
+from .data import CATEGORIES, POSTS
 
 
 def index(request):
     context = {
-        "blog_title": "Мой учебный Django-блог",
-        "description": "Учебный блог о Python, Django и первых веб-проектах.",
-        "posts_count": 6,
+        "title": "Мой Django-блог",
+        "blog_description": "Учебный блог на Django: лента публикаций, статика и шаблоны.",
+        "posts_count": len([p for p in POSTS if p["is_published"]]),
         "author": {
-            "name": "Арсений Халявин",  
+            "name": "Арсений Халвин",
             "role": "Студент курса Python",
         },
-        "tags": ["Django", "Python", "SQLite", "Git"],
+        "tags": ["Django", "Python", "Шаблоны"],
     }
     return render(request, "blog/index.html", context)
 
 
+def post_list(request):
+    published_posts = [post for post in POSTS if post["is_published"]]
+    context = {
+        "title": "Публикации блога",
+        "categories": CATEGORIES,
+        "posts": published_posts,
+    }
+    return render(request, "blog/post_list.html", context)
+
+
 def about(request):
     context = {
-        "project_name": "django_blog",
-        "author_name": "Арсений Халявин",
-        "tech_stack": {
-            "backend": "Python + Django",
-            "config": "django-environ + .env",
-            "vcs": "Git и GitHub",
-        },
-        "goals": [
-            "Разобраться с маршрутами и шаблонами Django",
-            "Научиться читать настройки из .env",
-            "Освоить работу с Git-коммитами",
+        "title": "О проекте",
+        "project_title": "Django-блог",
+        "author_name": "Арсений Халвин",
+        "status": "beta",
+        "technologies": [
+            {"name": "Django", "purpose": "веб-фреймворк"},
+            {"name": "django-environ", "purpose": "настройки из .env"},
         ],
     }
     return render(request, "blog/about.html", context)
