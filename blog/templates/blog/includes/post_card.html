@@ -1,0 +1,30 @@
+{% load static %}
+<article class="post-card {% if post.rating == 3 %}post-card--featured{% endif %}">
+    <a href="{% url 'post_detail' post.slug %}">
+        {% if post.image %}
+            <img src="{% static 'blog/images/'|add:post.image %}" alt="{{ post.title }}">
+        {% else %}
+            <div class="post-card__placeholder">Без обложки</div>
+        {% endif %}
+    </a>
+
+    <p class="muted">#{{ forloop.counter }} · {{ post.category.name }}</p>
+    <h2>
+        <a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a>
+    </h2>
+    <p>{{ post.description|default:"Без описания"|truncatewords:20 }}</p>
+
+    {% if post.hash_tags %}
+        <ul class="tags">
+            <li>{{ post.hash_tags|join:" " }}</li>
+        </ul>
+    {% endif %}
+
+    <p class="muted">
+        Автор: {{ post.author|default:"Аноним" }} ·
+        Просмотры: {{ post.views }} ·
+        Рейтинг: {{ post.rating }}
+    </p>
+
+    <a class="button" href="{% url 'post_detail' post.slug %}">Читать пост</a>
+</article>

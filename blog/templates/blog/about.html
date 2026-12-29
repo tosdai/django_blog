@@ -1,38 +1,24 @@
+{% extends 'blog/base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}" />
-  </head>
-  <body>
-    <main class="container">
-      <nav class="nav">
-        <div class="nav__links">
-          <a href="{% url 'home' %}">Главная</a>
-          <a href="{% url 'post_list' %}">Публикации</a>
-          <a href="{% url 'about' %}">О проекте</a>
-        </div>
-      </nav>
 
-      <section class="card">
-        <h1>{{ title }}</h1>
-        <p>Проект: {{ project_title }}</p>
-        <p>Автор: {{ author_name }}</p>
+{% block title %}{{ title }} — {{ block.super }}{% endblock title %}
 
-        {% if status == "draft" %}
+{% block content %}
+<section class="card">
+    <h1>{{ title }}</h1>
+    <p>Проект: {{ project_title }}</p>
+    <p>Автор: {{ author_name }}</p>
+
+    {% if status == "draft" %}
         <span class="badge badge--closed">Черновик</span>
-        {% elif status == "beta" %}
+    {% elif status == "beta" %}
         <span class="badge badge--mid">Бета-версия</span>
-        {% else %}
+    {% else %}
         <span class="badge badge--open">Открытый проект</span>
-        {% endif %}
+    {% endif %}
 
-        <h2>Технологии</h2>
-        <p>Технология: {{ technologies.0.name }}</p>
-        <p>Назначение: {{ technologies.0.purpose }}</p>
-      </section>
-    </main>
-  </body>
-</html>
+    <h2>Технологии</h2>
+    <p>Технология: {{ technologies.0.name }}</p>
+    <p>Назначение: {{ technologies.0.purpose }}</p>
+</section>
+{% endblock content %}
